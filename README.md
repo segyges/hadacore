@@ -14,4 +14,4 @@ Commit history was preserved using git-filter-repo when initializing this one.
 - [ ] Verify that this can be installed cleanly with pip as-is
 - [ ] Document what datatypes it does (and does not) function cleanly with
 - [ ] Maybe extend what dtypes it works with
-- [ ] Maybe give it a fallback to a naive FWHT for when CUDA can't be used
+
