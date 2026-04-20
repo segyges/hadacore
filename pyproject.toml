@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel", "torch==2.11.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "faster_hadamard_transform"
+version = "0.1.0"
+description = "Packaged build of PyTorch Labs' Hadacore fast Hadamard transform CUDA kernel"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch==2.11.0",
+    "scipy>=1.11",
+]
+
+[tool.uv]
+# The CUDA extension imports torch during its own build, so build isolation
+# must be disabled when installing this package (see README).
+no-build-isolation-package = ["faster_hadamard_transform"]
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu130" }
